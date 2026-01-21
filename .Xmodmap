@@ -1,0 +1,13 @@
+! Swaps ç <-> Backspace
+keycode 47 = BackSpace
+keycode 22 = ccedilla
+
+! Swaps \ <-> /
+! keycode 94 = slash
+! keycode 97 = backslash
+
+! Caps <-> Esc
+clear lock
+keycode 66 = Escape
+keycode 9 = Caps_Lock
+add Lock = Caps_Lock
