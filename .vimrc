@@ -75,3 +75,5 @@ hi Normal guibg=NONE ctermbg=NONE
 hi CursorLine guibg=#202025
 hi VertSplit ctermbg=NONE guibg=NONE ctermfg=7 guifg=#c1c2d0
 hi Visual ctermbg=252 ctermfg=NONE cterm=none
+
+set clipboard=unnamed
