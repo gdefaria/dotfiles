@@ -33,9 +33,8 @@ set title
 set splitbelow
 set splitright
 
-" esses dois são para trocar de buffer sem ficar salvando (descomente quando sentir necessidade)
-"set confirm
-"set hidden
+set confirm
+set hidden
 
 set noerrorbells
 
@@ -51,7 +50,6 @@ set scrolloff=4
 set cursorline
 
 set nowrap
-
 let &t_SI="\e[6 q"
 let &t_EI="\e[2 q"
 
@@ -77,3 +75,4 @@ hi VertSplit ctermbg=NONE guibg=NONE ctermfg=7 guifg=#c1c2d0
 hi Visual ctermbg=252 ctermfg=NONE cterm=none
 
 set clipboard=unnamed
+set nolist " hides indentation characters
