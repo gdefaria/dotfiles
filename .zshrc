@@ -24,10 +24,11 @@ bindkey '^[[1;5C' forward-word    # Ctrl+Right
 setopt NO_BEEP
 
 # Emulate bash prompt (I like it)
-PS1='%F{2}%n@%m%f:%F{4}%~%f%# '
+PS1='%F{2}%n@%m%f:%F{4}%~%f$ '
 
 # Paths
 export PATH=$PATH:/usr/local/go/bin
 
-# Load ssh keys
+# Alias
 alias ghkey="ssh-add ~/.ssh/github"
+alias clip="xclip -selection clipboard"

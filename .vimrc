@@ -4,6 +4,32 @@ else
    set t_Co=256
 endif
 
+call plug#begin('~/.vim/plugged')
+   " LSP support
+   Plug 'prabirshrestha/vim-lsp'
+   Plug 'mattn/vim-lsp-settings' " Automatically manages lsp server installation
+   " Completion engine
+   Plug 'prabirshrestha/asyncomplete.vim'
+
+   " Connects vim-lsp to asyncomplete
+   Plug 'prabirshrestha/asyncomplete-lsp.vim'
+
+   Plug 'dracula/vim', { 'as': 'dracula' }
+call plug#end()
+
+colorscheme dracula
+
+" Disable automatic completion
+let g:asyncomplete_auto_popup = 0
+
+" Trigger completion with Ctrl+Space
+inoremap <expr> <C-Space> asyncomplete#force_refresh()
+inoremap <expr> <C-@> asyncomplete#force_refresh()
+
+" Map Tab to select items in the menu (Standard IDE behavior)
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+
 filetype plugin indent on
 set autoindent
 set smartindent
@@ -23,8 +49,6 @@ set wildoptions=pum
 set complete+=kspell
 set completeopt=menuone,longest
 set shortmess+=c
-inorema <C-Space> <C-n>
-inoremap <C-@> <C-n> " handle terminals that send <C-@> for ctrl+space
 
 set spelllang=pt_br,en
 set nospell
@@ -66,13 +90,19 @@ set ignorecase
 set smartcase
 set incsearch
 set hls
-let @/ = "" " desmarcar busca anterior
+let @/ = "" " unmark previous search highlight
 
-colorscheme habamax
 hi Normal guibg=NONE ctermbg=NONE
 hi CursorLine guibg=#202025
 hi VertSplit ctermbg=NONE guibg=NONE ctermfg=7 guifg=#c1c2d0
 hi Visual ctermbg=252 ctermfg=NONE cterm=none
 
 set clipboard=unnamed
-set nolist " hides indentation characters
+set nolist " hide indentation characters
+
+" netrw
+let g:netrw_banner = 0 " remove banner
+let g:netrw_liststyle = 3
+let g:netrw_winsize = 25
+let g:netrw_browse_split = 4 " open buffer in previous window
+nnoremap <C-b> :Vex!<CR>
